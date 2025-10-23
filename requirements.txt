@@ -1,0 +1,15 @@
+tensorflow>=2.15.0
+keras>=3.0.0
+numpy>=1.24.0
+hgq>=0.2.0
+hls4ml>=0.8.0
+pynq>=3.0.0
+opencv-python>=4.8.0
+pillow>=10.0.0
+matplotlib>=3.7.0
+jupyterlab>=4.0.0
+onnx>=1.14.0
+onnxruntime>=1.16.0
+h5py>=3.9.0
+pyyaml>=6.0
+tqdm>=4.65.0

@@ -1,0 +1,52 @@
+# YOLO11 Zynq-7020 Deployment Configuration
+
+# Model Configuration
+model:
+  name: "yolo11n"  # nano version for FPGA
+  input_shape: [224, 224, 3]  # reduced for Zynq-7020
+  num_classes: 80  # COCO classes
+  pretrained: true
+
+# Quantization Configuration
+quantization:
+  weight_bits: 8
+  activation_bits: 8
+  input_bits: 8
+  output_bits: 8
+  use_bias_quantization: true
+  quantization_aware_training: true
+  epochs: 50
+  batch_size: 16
+
+# HLS4ML Configuration
+hls4ml:
+  backend: "Vivado"
+  board: "pynq-z2"  # Zynq-7020
+  part: "xc7z020clg400-1"
+  clock_period: 10  # 100MHz
+  io_type: "io_parallel"
+  reuse_factor: 8
+  strategy: "Latency"
+  precision: "ap_fixed<16,6>"
+
+# Vivado Configuration
+vivado:
+  project_name: "yolo11_accelerator"
+  top_function: "yolo11_inference"
+  synthesis_only: false
+  export_ip: true
+
+# PYNQ Configuration
+pynq:
+  overlay_name: "yolo11_overlay"
+  driver_name: "yolo11_driver"
+  dma_enabled: true
+  interrupt_enabled: true
+
+# Testing Configuration
+testing:
+  test_images_dir: "test_data/images"
+  results_dir: "test_data/results"
+  confidence_threshold: 0.5
+  iou_threshold: 0.45
+  benchmark_iterations: 100

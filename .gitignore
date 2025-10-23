@@ -1,0 +1,94 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+ENV/
+env/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Model files (too large for git)
+*.h5
+*.keras
+*.onnx
+*.pb
+*.tflite
+*.pth
+*.pt
+
+# Quantization outputs
+quantization/*.keras
+quantization/*.h5
+quantization/*.onnx
+quantization/*_config.json
+
+# HLS4ML outputs
+hls4ml_output/
+*.prj/
+*.log
+*.jou
+
+# Vivado files
+vivado_project/*.bit
+vivado_project/*.hwh
+vivado_project/*.xsa
+vivado_project/*.log
+vivado_project/*.jou
+vivado_project/yolo11_accelerator/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.srcs/
+*.gen/
+*.xpr
+.Xil/
+
+# PYNQ overlays (generated)
+pynq_package/overlays/*.bit
+pynq_package/overlays/*.hwh
+
+# Test data
+test_data/images/*
+test_data/results/*
+!test_data/images/.gitkeep
+!test_data/results/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Backup files
+*.bak
+*.backup
